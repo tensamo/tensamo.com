@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tensamo · Tensors in motion</title>
+<meta name="description" content="Tensamo builds perception, planning and policy software for robots, and makes it run fast on the chips inside them.">
+<link rel="canonical" href="https://tensamo.com/">
+<meta name="theme-color" content="#0E1726">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tensamo">
+<meta property="og:url" content="https://tensamo.com/">
+<meta property="og:title" content="Tensamo · Tensors in motion">
+<meta property="og:description" content="Perception, planning and policy for robots, accelerated on silicon.">
+<meta property="og:image" content="https://tensamo.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tensamo: Tensors in motion. Perception, planning and policy, accelerated on silicon.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Tensamo","url":"https://tensamo.com/","logo":"https://tensamo.com/apple-touch-icon.png","email":"hello@tensamo.com","sameAs":["https://www.linkedin.com/company/tensamo"]}
+</script>
+<style>
+:root{
+  --ink:#0E1726; --ink-2:#121D31; --ink-3:#18243B; --line:rgba(255,255,255,.08);
+  --text:#FFFFFF; --muted:#A7B1C5; --dim:#7C88A0;
+  --acc:#3366FF; --acc-text:#7393FF; --acc-soft:rgba(51,102,255,.16);
+  --font:"Avenir Next","Avenir","Segoe UI","Helvetica Neue",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --wrap:1160px;
+  --tiles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect x='3.5' y='3.5' width='21' height='21' rx='5' fill='none' stroke='white' stroke-opacity='.055'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--text);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc-text);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+.kicker{font:600 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc-text);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc))}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+.lean{font-style:italic}
+.acc{color:var(--acc-text)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(14,23,38,.78);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand img{height:30px;width:auto}
+nav ul{display:flex;align-items:center;gap:30px;list-style:none}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;transition:color .15s}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15.5px;border-radius:12px;padding:12px 20px;transition:transform .15s,background .15s,border-color .15s}
+.btn-primary{background:var(--acc);color:#fff}
+.btn-primary:hover{background:#2856EA;transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.18);color:#fff}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4)}
+nav .btn{padding:9px 16px;color:#fff}
+.btn .go{display:inline-flex;gap:3px;align-items:center}
+.btn .go i{display:block;height:3px;border-radius:2px;background:currentColor}
+.btn .go i:nth-child(1){width:3px;opacity:.35}.btn .go i:nth-child(2){width:6px;opacity:.6}.btn .go i:nth-child(3){width:11px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 112px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--tiles);-webkit-mask-image:radial-gradient(ellipse 70% 80% at 75% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 75% 45%,#000 20%,transparent 75%);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-10%;top:5%;width:70%;height:90%;background:radial-gradient(closest-side,rgba(51,102,255,.28),transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px}
+.hero h1{font-size:clamp(50px,7vw,96px);line-height:.98;letter-spacing:-.025em;margin:22px 0 26px}
+.hero h1 .l2{display:block}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);color:var(--muted);max-width:33em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-art{width:128%;margin-right:-28%;overflow:visible}
+.dash{transform-box:fill-box;transform-origin:right center;opacity:0;animation:rush 2.4s cubic-bezier(.6,0,.92,.4) var(--d) infinite both}
+@keyframes rush{0%{transform:translateX(0) scaleX(.2);opacity:0}12%{opacity:.9}86%{opacity:1}100%{transform:translateX(var(--run)) scaleX(1.7);opacity:0}}
+.trail{animation:pulse 2.4s ease-in infinite}
+.trail.t3{animation-delay:.9s}.trail.t2{animation-delay:1.35s}.trail.t1{animation-delay:1.65s}.trail.t0{animation-delay:1.85s}
+@keyframes pulse{0%,100%{filter:none}6%{filter:brightness(1.8)}14%{filter:none}}
+
+/* loop strip */
+.loop{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2)}
+.loop .wrap{display:flex;align-items:center;gap:18px;height:64px;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);overflow:hidden;white-space:nowrap}
+.loop .wrap b{color:#fff;font-weight:600}
+.loop .sp{flex:1;display:flex;align-items:center;gap:5px;min-width:40px}
+.loop .sp i{display:block;height:3px;border-radius:2px;background:var(--acc)}
+
+/* sections */
+section.block{padding:120px 0}
+.head{max-width:880px;margin-bottom:56px}
+.head h2{font-size:clamp(34px,4.4vw,54px);line-height:1.06;margin-top:18px}
+.head p{color:var(--muted);font-size:19px;margin-top:20px;max-width:38em}
+
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:32px 30px 34px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(115,147,255,.35);transform:translateY(-2px)}
+.card .num{font:600 13px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.card .ico{width:76px;height:64px;margin:26px 0 26px}
+.card h3{font-size:26px;line-height:1.1;display:flex;align-items:baseline;gap:12px}
+.card h3 small{font:italic 600 15px/1 var(--font);color:var(--acc-text);letter-spacing:0}
+.card p{color:var(--muted);margin-top:12px;font-size:16.5px}
+
+.silicon{position:relative;margin-top:20px;border-radius:22px;overflow:hidden;border:1px solid rgba(115,147,255,.28);background:radial-gradient(ellipse 60% 120% at 95% 50%,rgba(51,102,255,.32),transparent 70%),linear-gradient(180deg,#132245,#0F1A33);padding:40px 42px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.silicon::before{content:"";position:absolute;inset:0;background-image:var(--tiles);opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.silicon > *{position:relative}
+.silicon h3{font-size:clamp(28px,3vw,36px);line-height:1.1}
+.silicon p{color:#C3CCE0;margin-top:14px;font-size:17px;max-width:32em}
+.silicon .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.silicon .chips span{font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#DCE3F5;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 12px;background:rgba(14,23,38,.4)}
+
+/* why */
+.why{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.why .big{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.025em;max-width:15em}
+.why .intro{color:var(--muted);font-size:19px;max-width:40em;margin-top:28px}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:72px}
+.point{border-top:1px solid var(--line);padding-top:26px}
+.point .bar{display:flex;gap:4px;align-items:center;margin-bottom:22px}
+.point .bar i{display:block;height:4px;border-radius:2px;background:var(--acc)}
+.point h3{font-size:21px;line-height:1.25}
+.point p{color:var(--muted);margin-top:10px;font-size:16.5px}
+
+/* contact */
+.contact{padding:120px 0 110px}
+.panel{position:relative;border-radius:28px;overflow:hidden;padding:76px 64px;background:radial-gradient(ellipse 55% 110% at 90% 60%,rgba(51,102,255,.38),transparent 70%),var(--ink-3);border:1px solid rgba(115,147,255,.22)}
+.panel::before{content:"";position:absolute;inset:0;background-image:var(--tiles);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.panel > *{position:relative}
+.panel h2{font-size:clamp(32px,4.4vw,56px);line-height:1.05;max-width:13em}
+.panel p{color:var(--muted);font-size:19px;margin-top:18px}
+.mail{display:inline-flex;align-items:center;gap:16px;margin-top:38px;font:italic 600 clamp(24px,3.2vw,40px)/1.1 var(--font);text-decoration:none;color:#fff;border-bottom:2px solid rgba(115,147,255,.5);padding-bottom:8px;transition:border-color .15s}
+.mail:hover{border-color:var(--acc-text)}
+.panel .mark{position:absolute;right:56px;bottom:56px;width:min(300px,30%);opacity:.95}
+.social{display:flex;gap:22px;margin-top:34px}
+.social a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15.5px}
+.social a:hover{color:#fff}
+
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--dim);font-size:14.5px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer img{height:22px;width:auto;opacity:.9}
+footer .tag{font-style:italic}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .hero{padding:64px 0 84px}
+  .hero-art{width:112%;max-width:680px;margin:10px 0 0 -8%}
+  .stack,.points{grid-template-columns:1fr}
+  .points{gap:36px}
+  .silicon{grid-template-columns:1fr;padding:34px 28px}
+  .panel{padding:52px 28px 40px}
+  .panel .mark{position:static;display:block;width:240px;height:120px;object-fit:cover;margin:26px -6px 0 auto}
+  section.block,.contact{padding:84px 0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  nav li.opt{display:none}
+  .brand img{height:26px}
+  body{font-size:16.5px}
+  .loop .wrap{font-size:11px;gap:10px}
+  .loop .hide-sm{display:none}
+  .loop .sp{min-width:24px}
+  .hero{padding:48px 0 56px}
+  .mail{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dash{animation:none;opacity:0}
+  .trail{animation:none}
+  .btn,.card{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Tensamo home"><img src="assets/tensamo-lockup-white.svg" alt="Tensamo" width="234" height="30"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="opt"><a href="#stack">What we build</a></li>
+        <li class="opt"><a href="#why">Why speed</a></li>
+        <li><a class="btn btn-primary" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Physical AI for robots</div>
+        <h1 id="hero-title" class="lean">Tensors <span class="l2">in motion</span></h1>
+        <p class="lead">Tensamo builds the perception, planning and policy software that lets robots see, decide and act, and makes it <span class="acc">run fast on the chips inside them</span>.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:hello@tensamo.com">Work with us <span class="go" aria-hidden="true"><i></i><i></i><i></i></span></a>
+          <a class="btn btn-ghost" href="#stack">What we build</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="-166.9 6 259.6 76" role="img" aria-label="The Tensamo T, with speed lines rushing into it">
+        <g transform="skewX(-12)">
+          <rect x="-150" y="26.4" width="2.95" height="3.2" rx="0.71" fill="#3366FF" fill-opacity="0.108"/><rect x="-142.4" y="26.4" width="4.5" height="3.2" rx="0.77" fill="#3366FF" fill-opacity="0.154"/><rect x="-131.99" y="26.4" width="7.08" height="3.2" rx="0.77" fill="#3366FF" fill-opacity="0.214"/><rect x="-117.75" y="26.4" width="10.69" height="3.2" rx="0.77" fill="#3366FF" fill-opacity="0.284"/><rect x="-98.65" y="26.4" width="15.34" height="3.2" rx="0.77" fill="#3366FF" fill-opacity="0.365"/><rect x="-73.66" y="26.4" width="21.02" height="3.2" rx="0.77" fill="#3366FF" fill-opacity="0.453"/><rect x="-41.73" y="26.4" width="27.73" height="3.2" rx="0.77" fill="#3366FF" fill-opacity="0.55"/>
+          <rect x="-118" y="46.3" width="4.48" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.067"/><rect x="-106.56" y="46.3" width="7.5" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.1"/><rect x="-90.01" y="46.3" width="12.52" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.144"/><rect x="-66.36" y="46.3" width="19.56" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.196"/><rect x="-33.57" y="46.3" width="28.61" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.255"/><rect x="10.34" y="46.3" width="39.66" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.32"/>
+          <rect x="-92" y="65.8" width="4.8" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.05"/><rect x="-80" y="65.8" width="9.04" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.08"/><rect x="-61.33" y="65.8" width="16.09" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.12"/><rect x="-33.16" y="65.8" width="25.97" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.167"/><rect x="7.33" y="65.8" width="38.67" height="2.4" rx="0.58" fill="#3366FF" fill-opacity="0.22"/>
+          <rect class="dash" style="--d:0s;--run:120px" x="-150" y="26.4" width="14" height="3.2" rx="1.6" fill="#7393FF"/><rect class="dash" style="--d:1.2s;--run:120px" x="-150" y="26.4" width="14" height="3.2" rx="1.6" fill="#7393FF"/>
+          <rect class="dash" style="--d:.7s;--run:152px" x="-118" y="46.3" width="14" height="2.4" rx="1.2" fill="#7393FF"/><rect class="dash" style="--d:1.9s;--run:152px" x="-118" y="46.3" width="14" height="2.4" rx="1.2" fill="#7393FF"/>
+          <rect class="dash" style="--d:1.3s;--run:122px" x="-92" y="65.8" width="14" height="2.4" rx="1.2" fill="#7393FF"/><rect class="dash" style="--d:2.5s;--run:122px" x="-92" y="65.8" width="14" height="2.4" rx="1.2" fill="#7393FF"/>
+          <rect class="trail t3" x="-6.1" y="25.75" width="4.5" height="4.5" rx="1.08" fill="#3366FF" fill-opacity="0.16"/><rect class="trail t2" x="0.4" y="25" width="6" height="6" rx="1.44" fill="#3366FF" fill-opacity="0.3"/><rect class="trail t1" x="9.3" y="23.75" width="8.5" height="8.5" rx="2.04" fill="#3366FF" fill-opacity="0.5"/><rect class="trail t0" x="22" y="22" width="12" height="12" rx="2.88" fill="#3366FF" fill-opacity="0.75"/>
+          <rect x="40" y="20" width="16" height="16" rx="3.84" fill="#fff"/><rect x="59.5" y="20" width="16" height="16" rx="3.84" fill="#fff"/><rect x="79" y="20" width="16" height="16" rx="3.84" fill="#3366FF"/><rect x="59.5" y="39.5" width="16" height="16" rx="3.84" fill="#fff"/><rect x="59.5" y="59" width="16" height="16" rx="3.84" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="loop" aria-hidden="true">
+    <div class="wrap">
+      <span class="hide-sm">Camera</span>
+      <span class="sp hide-sm"><i style="width:3px;opacity:.25"></i><i style="width:6px;opacity:.4"></i><i style="width:11px;opacity:.6"></i><i style="width:18px;opacity:.8"></i><i style="width:28px"></i></span>
+      <b>Perception</b>
+      <span class="sp"><i style="width:3px;opacity:.25"></i><i style="width:6px;opacity:.4"></i><i style="width:11px;opacity:.6"></i><i style="width:18px;opacity:.8"></i><i style="width:28px"></i></span>
+      <b>Planning</b>
+      <span class="sp"><i style="width:3px;opacity:.25"></i><i style="width:6px;opacity:.4"></i><i style="width:11px;opacity:.6"></i><i style="width:18px;opacity:.8"></i><i style="width:28px"></i></span>
+      <b>Policy</b>
+      <span class="sp hide-sm"><i style="width:3px;opacity:.25"></i><i style="width:6px;opacity:.4"></i><i style="width:11px;opacity:.6"></i><i style="width:18px;opacity:.8"></i><i style="width:28px"></i></span>
+      <span class="hide-sm">Motors</span>
+    </div>
+  </div>
+
+  <section class="block" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">What we build</div>
+        <h2 id="stack-title">One stack, from camera to motor</h2>
+        <p>Three layers turn what a robot sees into what it does. We build all three, and we build them to run on the robot itself.</p>
+      </div>
+
+      <div class="stack">
+        <article class="card">
+          <div class="num">01</div>
+          <svg class="ico" viewBox="0 0 76 64" aria-hidden="true"><g transform="translate(12 0) skewX(-12)">
+            <rect x="2" y="2" width="17" height="17" rx="4" fill="#fff"/><rect x="23" y="2" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/><rect x="44" y="2" width="17" height="17" rx="4" fill="#fff"/>
+            <rect x="2" y="23" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/><rect x="23" y="23" width="17" height="17" rx="4" fill="#3366FF"/><rect x="44" y="23" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/>
+            <rect x="2" y="44" width="17" height="17" rx="4" fill="#fff"/><rect x="23" y="44" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/><rect x="44" y="44" width="17" height="17" rx="4" fill="#fff"/></g></svg>
+          <h3>Perception <small>see</small></h3>
+          <p>Turn camera and sensor streams into a working picture of the scene: objects, poses, free space, what is moving.</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <svg class="ico" viewBox="0 0 76 64" aria-hidden="true"><g transform="translate(12 0) skewX(-12)">
+            <rect x="2" y="2" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/><rect x="23" y="2" width="17" height="17" rx="4" fill="#fff" fill-opacity=".85"/><rect x="44" y="2" width="17" height="17" rx="4" fill="#3366FF"/>
+            <rect x="2" y="23" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/><rect x="23" y="23" width="17" height="17" rx="4" fill="#fff" fill-opacity=".6"/><rect x="44" y="23" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/>
+            <rect x="2" y="44" width="17" height="17" rx="4" fill="#fff" fill-opacity=".2"/><rect x="23" y="44" width="17" height="17" rx="4" fill="#fff" fill-opacity=".38"/><rect x="44" y="44" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/></g></svg>
+          <h3>Planning <small>decide</small></h3>
+          <p>Choose what to do next and how to get there, safely, in a world that keeps changing while the robot moves.</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <svg class="ico" viewBox="0 0 76 64" aria-hidden="true"><g transform="translate(12 0) skewX(-12)">
+            <rect x="2" y="2" width="17" height="17" rx="4" fill="#fff"/><rect x="23" y="2" width="17" height="17" rx="4" fill="#fff"/><rect x="44" y="2" width="17" height="17" rx="4" fill="#3366FF"/>
+            <rect x="2" y="23" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/><rect x="23" y="23" width="17" height="17" rx="4" fill="#fff"/><rect x="44" y="23" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/>
+            <rect x="2" y="44" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/><rect x="23" y="44" width="17" height="17" rx="4" fill="#fff"/><rect x="44" y="44" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-opacity=".18"/></g></svg>
+          <h3>Policy <small>act</small></h3>
+          <p>Vision-language-action models that turn a goal and a camera feed into motor commands, many times a second.</p>
+        </article>
+      </div>
+
+      <div class="silicon">
+        <div>
+          <div class="kicker">The layer under all three</div>
+          <h3 class="lean" style="margin-top:16px">Accelerated on silicon</h3>
+          <p>Every model is compiled and tuned for the chip it ships on, down to the kernels. Less time between seeing and acting, on the power budget of a real robot.</p>
+          <div class="chips"><span>GPU</span><span>NPU</span><span>Edge SoC</span><span>Custom accelerators</span></div>
+        </div>
+        <svg viewBox="0 0 300 150" aria-hidden="true" style="width:100%;max-width:440px;justify-self:end">
+          <g transform="skewX(-12) translate(32 0)">
+            <rect x="-10" y="71" width="4" height="8" rx="2" fill="#3366FF" fill-opacity=".2"/><rect x="0" y="71" width="9" height="8" rx="3" fill="#3366FF" fill-opacity=".32"/><rect x="16" y="71" width="17" height="8" rx="4" fill="#3366FF" fill-opacity=".5"/><rect x="42" y="71" width="30" height="8" rx="4" fill="#3366FF" fill-opacity=".75"/><rect x="82" y="71" width="46" height="8" rx="4" fill="#3366FF"/>
+            <rect x="140" y="20" width="110" height="110" rx="20" fill="#0E1726" stroke="#7393FF" stroke-opacity=".5"/>
+            <g fill="#7393FF" fill-opacity=".5"><rect x="160" y="8" width="6" height="12" rx="2"/><rect x="192" y="8" width="6" height="12" rx="2"/><rect x="224" y="8" width="6" height="12" rx="2"/><rect x="160" y="130" width="6" height="12" rx="2"/><rect x="192" y="130" width="6" height="12" rx="2"/><rect x="224" y="130" width="6" height="12" rx="2"/><rect x="250" y="42" width="12" height="6" rx="2"/><rect x="250" y="72" width="12" height="6" rx="2"/><rect x="250" y="102" width="12" height="6" rx="2"/></g>
+            <rect x="158" y="38" width="22" height="22" rx="5" fill="#fff"/><rect x="184" y="38" width="22" height="22" rx="5" fill="#fff"/><rect x="210" y="38" width="22" height="22" rx="5" fill="#3366FF"/>
+            <rect x="158" y="64" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-opacity=".2"/><rect x="184" y="64" width="22" height="22" rx="5" fill="#fff"/><rect x="210" y="64" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-opacity=".2"/>
+            <rect x="158" y="90" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-opacity=".2"/><rect x="184" y="90" width="22" height="22" rx="5" fill="#fff"/><rect x="210" y="90" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-opacity=".2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="block why" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="kicker">Why speed</div>
+      <h2 id="why-title" class="big lean" style="margin-top:22px">A robot can only act as fast as it thinks.</h2>
+      <p class="intro">A good model is half the problem. The other half is running it on the robot: on a battery, on the chip that is actually there, inside the time the control loop allows. That is where we work.</p>
+      <div class="points">
+        <div class="point">
+          <div class="bar" aria-hidden="true"><i style="width:4px;opacity:.3"></i><i style="width:8px;opacity:.5"></i><i style="width:14px;opacity:.75"></i><i style="width:24px"></i></div>
+          <h3>Speed is a capability</h3>
+          <p>A faster policy can react to a slipping grasp, a person stepping in, a door swinging back. Latency decides what a robot is able to do.</p>
+        </div>
+        <div class="point">
+          <div class="bar" aria-hidden="true"><i style="width:4px;opacity:.3"></i><i style="width:8px;opacity:.5"></i><i style="width:14px;opacity:.75"></i><i style="width:24px"></i></div>
+          <h3>On the robot, not in the cloud</h3>
+          <p>Models run on the device, so the robot keeps working without a network and its camera data stays local.</p>
+        </div>
+        <div class="point">
+          <div class="bar" aria-hidden="true"><i style="width:4px;opacity:.3"></i><i style="width:8px;opacity:.5"></i><i style="width:14px;opacity:.75"></i><i style="width:24px"></i></div>
+          <h3>Measured on hardware</h3>
+          <p>We judge every model on the chip it will ship on: by how long it takes, and by whether the task gets done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="panel">
+        <div class="kicker">Contact</div>
+        <h2 id="contact-title" style="margin-top:18px">Building a robot that needs to think faster?</h2>
+        <p>Tell us what you are building. We read every message.</p>
+        <a class="mail" href="mailto:hello@tensamo.com">hello@tensamo.com</a>
+        <div class="social"><a href="https://www.linkedin.com/company/tensamo" rel="noopener">LinkedIn</a></div>
+        <img class="mark" src="assets/tensamo-mark-white.svg" alt="" width="300" height="300">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/tensamo-lockup-white.svg" alt="Tensamo" width="172" height="22">
+    <span class="tag">Tensors in motion</span>
+    <span>© 2026 Tensamo</span>
+  </div>
+</footer>
+</body>
+</html>

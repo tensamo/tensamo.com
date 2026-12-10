@@ -1,0 +1,4 @@
+# GitHub Pages: serve the static files as they are; keep the build tools out of the site.
+exclude:
+  - tools
+  - README.md
